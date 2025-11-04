@@ -1,3 +1,5 @@
  - pip install -r .\requirements.txt
  - .\venv\Scripts\activate
  - python .\main.py      
+ - python main.py --query "Write your prompt" , used for rapid search
+ - python main.py , used for interactive client 

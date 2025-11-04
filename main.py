@@ -3,6 +3,7 @@
 import argparse
 import json
 import logging
+import warnings
 from concurrent.futures import ThreadPoolExecutor
 from dotenv import load_dotenv
 from langchain_core.messages import HumanMessage
@@ -13,9 +14,24 @@ from tools.all_tools import get_tools
 import os
 from datetime import datetime
 
+warnings.filterwarnings("ignore", category=UserWarning)
+logging.getLogger("duckduckgo_search").setLevel(logging.ERROR)
+logging.getLogger("httpx").setLevel(logging.CRITICAL)
+logging.getLogger("openai").setLevel(logging.CRITICAL)
+logging.getLogger("langchain").setLevel(logging.CRITICAL)
+logging.getLogger("langchain_core").setLevel(logging.CRITICAL)
+logging.getLogger("langchain_openai").setLevel(logging.CRITICAL)
+logging.getLogger("urllib3").setLevel(logging.CRITICAL)
+
+
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(message)s",
+    handlers=[
+        logging.FileHandler("logs/debug.log"),
+        # comment out the next line to remove terminal logs
+        # logging.StreamHandler()
+    ],
 )
 
 
@@ -38,6 +54,8 @@ class ResearchSession:
   
     def gather_data(self, query: str) -> str:
         logging.info("Gathering data from search and Wikipedia tools...")
+        search_results, wiki_results = "", ""
+
         try:
             with ThreadPoolExecutor() as executor:
                 search_future = executor.submit(self.search_tool.run, query)
@@ -45,16 +63,18 @@ class ResearchSession:
                 search_results = search_future.result()
                 wiki_results = wiki_future.result()
         except Exception as e:
-            raise RuntimeError(f"Error while running tools: {e}")
+            logging.warning(f"⚠️ Error gathering data: {e}")
 
-        combined = f"""
+        if not wiki_results:
+            wiki_results = "Wikipedia search failed or returned no results."
+
+        return f"""
         --- SEARCH RESULTS ---
         {search_results}
 
         --- WIKIPEDIA RESULTS ---
         {wiki_results}
         """
-        return combined
 
  
     def summarize(self, combined_info: str) -> str:
@@ -119,25 +139,51 @@ class ResearchSession:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Run a research query using LLM tools.")
-    parser.add_argument("--query", required=True, help="Research query to execute.")
-    args = parser.parse_args()
+    warnings.filterwarnings("ignore", category=UserWarning, module="wikipedia")
+    logging.getLogger("duckduckgo_search").setLevel(logging.ERROR)
+
+    print("Welcome to the AI Research Assistant!")
+    print("Type 'exit' to quit.\n")
 
     session = ResearchSession()
-    logging.info(f"Running research query: {args.query!r}")
 
-    combined_info = session.gather_data(args.query)
-    final_answer = session.summarize(combined_info)
+    while True:
+        user_query = input("> ").strip()
+        if user_query.lower() in {"exit", "quit"}:
+            print("Goodbye!")
+            break
 
-    logging.info("=" * 60)
-    logging.info("Agent output:\n" + final_answer)
-    logging.info("=" * 60)
+        if not user_query:
+            continue
 
-    structured_response = session.structure_response(final_answer)
-    logging.info("Structured output:\n%s", structured_response)
+        try:
+            print("[Thinking... Gathering data]")
+            combined_info = session.gather_data(user_query)
+            final_answer = session.summarize(combined_info)
+            structured_response = session.structure_response(final_answer)
 
-    session.save_outputs(final_answer, structured_response)
+            
+            print("\nSummary:\n")
+            print(final_answer)
+            print("\n")
 
+            session.save_outputs(final_answer, structured_response)
+            print("Saved in '/outputs'\n")
+
+        except Exception as e:
+            print(f"Error: {e}\n")
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description="Run a research query using LLM tools.")
+    parser.add_argument("--query", help="Run in one-shot mode with a query.")
+    args = parser.parse_args()
+
+    if args.query:
+        session = ResearchSession()
+        combined_info = session.gather_data(args.query)
+        final_answer = session.summarize(combined_info)
+        structured_response = session.structure_response(final_answer)
+        session.save_outputs(final_answer, structured_response)
+        print(final_answer)
+    else:
+        main()

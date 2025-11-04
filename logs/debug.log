@@ -1,0 +1,18 @@
+2025-11-04 06:54:18,636 [INFO] Gathering data from search and Wikipedia tools...
+2025-11-04 06:54:18,996 [INFO] Error in engine wikipedia: DDGSException("RuntimeError: RuntimeError('error sending request for url (https://wt.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Hi): client error (Connect)\\n\\nCaused by:\\n    0: client error (Connect)\\n    1: dns error: Este anfitrião não é conhecido. (os error 11001)\\n    2: Este anfitrião não é conhecido. (os error 11001)')")
+2025-11-04 06:54:19,440 [INFO] response: https://search.brave.com/search?q=Hi&source=web&tf=py 200
+2025-11-04 06:54:20,189 [INFO] response: https://yandex.com/search/site/?text=Hi&web=1&searchid=3928351 200
+2025-11-04 06:54:35,698 [INFO] Research text output saved to 'C:\Users\reiaf\Documents\AI Agent\outputs\research_output_20251104_065435.txt'
+2025-11-04 06:54:35,745 [INFO] Structured JSON output saved to 'C:\Users\reiaf\Documents\AI Agent\outputs\research_output_20251104_065435.json'
+2025-11-04 06:55:19,392 [INFO] Gathering data from search and Wikipedia tools...
+2025-11-04 06:55:19,747 [INFO] Error in engine wikipedia: DDGSException("RuntimeError: RuntimeError('error sending request for url (https://wt.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=tell%20me%20about%20sharks): client error (Connect)\\n\\nCaused by:\\n    0: client error (Connect)\\n    1: dns error: Este anfitrião não é conhecido. (os error 11001)\\n    2: Este anfitrião não é conhecido. (os error 11001)')")
+2025-11-04 06:55:20,527 [INFO] response: https://consent.yahoo.com/v2/collectConsent?sessionId=3_cc-session_70b4fa46-f74b-4f5a-94e9-4616f3e368ee 200
+2025-11-04 06:55:20,541 [INFO] response: https://www.mojeek.com/search?q=tell+me+about+sharks 200
+2025-11-04 06:55:33,628 [INFO] Research text output saved to 'C:\Users\reiaf\Documents\AI Agent\outputs\research_output_20251104_065533.txt'
+2025-11-04 06:55:33,629 [INFO] Structured JSON output saved to 'C:\Users\reiaf\Documents\AI Agent\outputs\research_output_20251104_065533.json'
+2025-11-04 06:56:42,055 [INFO] Gathering data from search and Wikipedia tools...
+2025-11-04 06:56:42,402 [INFO] Error in engine wikipedia: DDGSException("RuntimeError: RuntimeError('error sending request for url (https://wt.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Impact%20of%20renewable%20energy%20on%20AI%20infrastructure): client error (Connect)\\n\\nCaused by:\\n    0: client error (Connect)\\n    1: dns error: Este anfitrião não é conhecido. (os error 11001)\\n    2: Este anfitrião não é conhecido. (os error 11001)')")
+2025-11-04 06:56:42,619 [INFO] response: https://www.bing.com/search?q=Impact+of+renewable+energy+on+AI+infrastructure&pq=Impact+of+renewable+energy+on+AI+infrastructure&cc=wt&filters=ex1%3A%22ez5_20031_20396%22 200
+2025-11-04 06:56:42,670 [INFO] response: https://search.brave.com/search?q=Impact+of+renewable+energy+on+AI+infrastructure&source=web&tf=py 429
+2025-11-04 06:56:55,470 [INFO] Research text output saved to 'C:\Users\reiaf\Documents\AI Agent\outputs\research_output_20251104_065655.txt'
+2025-11-04 06:56:55,471 [INFO] Structured JSON output saved to 'C:\Users\reiaf\Documents\AI Agent\outputs\research_output_20251104_065655.json'
